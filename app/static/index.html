@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>17+ Job Radar</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #131c31;
+      --panel-2: #1a2540;
+      --border: #25324f;
+      --text: #e6ebf5;
+      --muted: #8b9ab8;
+      --accent: #4f8cff;
+      --accent-2: #7c5cff;
+      --good: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(1200px 500px at 10% -10%, #1b2a55 0%, transparent 60%),
+        radial-gradient(900px 400px at 100% 0%, #2a1b55 0%, transparent 55%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 17, 32, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stat b { color: var(--text); }
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 24px;
+    }
+
+    section { margin-bottom: 32px; }
+
+    h2 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .supermarkets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .supermarket {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.15s, border-color 0.15s, background 0.15s;
+    }
+
+    .supermarket:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--panel-2);
+    }
+
+    .supermarket span { color: var(--accent); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .hint {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input:not([type]),
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.25);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .chip input { display: none; }
+
+    .chip span {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+
+    .chip input:checked + span {
+      background: rgba(79, 140, 255, 0.15);
+      border-color: var(--accent);
+      color: #cfe0ff;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: wait; }
+
+    .btn.ghost {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn.small {
+      padding: 6px 12px;
+      font-size: 0.78rem;
+    }
+
+    .saved {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .saved-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 6px 5px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .saved-item b { color: var(--text); }
+
+    .saved-item button {
+      border: 0;
+      background: var(--panel-2);
+      color: var(--muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .saved-item button:hover {
+      background: var(--bad);
+      color: white;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar input { flex: 1; }
+
+    .toolbar select {
+      width: auto;
+      min-width: 190px;
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 6px 1fr;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+
+    .job:hover {
+      transform: translateY(-2px);
+      border-color: #3a4c78;
+    }
+
+    .score-bar { background: var(--muted); }
+    .score-bar.high { background: var(--good); }
+    .score-bar.mid { background: var(--warn); }
+
+    .job-body { padding: 18px 20px; }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .job h3 {
+      margin: 0 0 4px;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .job h3 a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .job h3 a:hover { color: var(--accent); }
+
+    .company {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .score {
+      text-align: center;
+      min-width: 54px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .score b {
+      display: block;
+      font-size: 1.1rem;
+    }
+
+    .score small {
+      color: var(--muted);
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .tag.good {
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--good);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .tag.mid {
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.4);
+    }
+
+    .tag.new {
+      background: rgba(79, 140, 255, 0.15);
+      color: #9fc0ff;
+      border-color: rgba(79, 140, 255, 0.4);
+    }
+
+    .desc {
+      color: #b5c0d6;
+      font-size: 0.9rem;
+      margin: 0 0 14px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+    }
+
+    .empty .big {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.25s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .job-top { flex-direction: column; }
+      .toolbar { flex-direction: column; }
+      .toolbar select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">&#127919;</div>
+      17+ Job Radar
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statJobs">0</b> jobs</div>
+      <div class="stat"><b id="statStrong">0</b> strong matches</div>
+      <div class="stat"><b id="statSearches">0</b> searches</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <h2>Supermarket watch</h2>
+    <div class="supermarkets" id="supermarkets"></div>
+  </section>
+
+  <section>
+    <h2>New search</h2>
+    <form class="card" id="searchForm">
+      <div class="grid">
+        <div class="field">
+          <label for="keywords">Job title or skills</label>
+          <input id="keywords" placeholder="e.g. apprentice, retail assistant, warehouse">
+          <span class="hint">Separate several jobs with commas</span>
+        </div>
+        <div class="field">
+          <label for="location">Town or postcode</label>
+          <input id="location" placeholder="e.g. PR8 1AA or Southport">
+          <span class="hint">Full postcode (PR8 1AA) or first half (PR8)</span>
+        </div>
+        <div class="field">
+          <label for="radius">Radius (miles)</label>
+          <input id="radius" type="number" value="10" min="0">
+        </div>
+        <div class="field">
+          <label for="hourly">Minimum pay (&pound; per hour)</label>
+          <input id="hourly" type="number" value="0" min="0" step="0.01">
+          <span class="hint">Jobs with no pay listed are still shown</span>
+        </div>
+        <div class="field">
+          <label for="ageDays">Posted within (days)</label>
+          <input id="ageDays" type="number" value="14" min="1">
+        </div>
+        <div class="field">
+          <label for="age">Your age</label>
+          <select id="age">
+            <option value="16">16</option>
+            <option value="17" selected>17</option>
+            <option value="18">18</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="chips">
+        <label class="chip"><input id="remote" type="checkbox"><span>&#127968; Remote only</span></label>
+        <label class="chip"><input id="partTime" type="checkbox"><span>&#9201; Part time</span></label>
+        <label class="chip"><input id="apprenticeships" type="checkbox"><span>&#127891; Apprenticeships only</span></label>
+        <label class="chip"><input id="noExperience" type="checkbox"><span>&#127793; No experience needed</span></label>
+      </div>
+
+      <button class="btn" type="submit" id="addBtn">Add search &amp; refresh</button>
+
+      <div class="saved" id="saved"></div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Jobs</h2>
+    <div class="toolbar">
+      <input id="filter" placeholder="Filter by title, company or keyword">
+      <select id="sort" aria-label="Sort jobs">
+        <option value="best">Sort: Best match</option>
+        <option value="pay_high">Sort: Pay, high to low</option>
+        <option value="pay_low">Sort: Pay, low to high</option>
+        <option value="distance">Sort: Nearest first</option>
+        <option value="newest">Sort: Newest first</option>
+      </select>
+      <button class="btn" type="button" id="refreshBtn" onclick="refresh()">&#8635; Refresh now</button>
+    </div>
+    <div id="jobs"></div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+function esc(text) {
+  const div = document.createElement('div');
+  div.textContent = text == null ? '' : String(text);
+  return div.innerHTML;
+}
+
+function toast(message) {
+  const el = document.getElementById('toast');
+  el.textContent = message;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function isNew(job) {
+  if (!job.first_seen) return false;
+  const seen = new Date(job.first_seen.replace(' ', 'T') + 'Z');
+  return (Date.now() - seen.getTime()) < 24 * 3600 * 1000;
+}
+
+function distanceLabel(job) {
+  if (job.distance_miles === null || job.distance_miles === undefined) {
+    return '';
+  }
+
+  return ' \u00b7 \ud83d\udccf ' + Number(job.distance_miles).toFixed(1) + ' mi';
+}
+
+async function loadSupermarkets() {
+  const items = await (await fetch('/api/supermarkets')).json();
+
+  document.getElementById('supermarkets').innerHTML = items.map(item => `
+    <a class="supermarket" href="${esc(item.url)}" target="_blank" rel="noopener">
+      ${esc(item.name)} <span>\u2197</span>
+    </a>
+  `).join('');
+}
+
+async function loadSearches() {
+  const searches = await (await fetch('/api/searches')).json();
+
+  document.getElementById('statSearches').textContent = searches.length;
+
+  document.getElementById('saved').innerHTML = searches.map(s => `
+    <div class="saved-item">
+      <b>${esc(s.keywords && s.keywords.trim() ? s.keywords : '(any job)')}</b>
+      ${s.location ? '\u00b7 ' + esc(s.location) : ''}
+      \u00b7 ${s.radius_miles}mi
+      ${s.min_hourly ? '\u00b7 \u00a3' + Number(s.min_hourly).toFixed(2) + '/hr+' : ''}
+      <button type="button" title="Delete search" onclick="deleteSearch(${s.id})">\u00d7</button>
+    </div>
+  `).join('');
+}
+
+async function loadJobs() {
+  const q = document.getElementById('filter').value;
+  const sort = document.getElementById('sort').value;
+  const jobs = await (await fetch(
+    `/api/jobs?q=${encodeURIComponent(q)}&sort=${encodeURIComponent(sort)}&limit=200`
+  )).json();
+
+  document.getElementById('statJobs').textContent = jobs.length;
+  document.getElementById('statStrong').textContent =
+    jobs.filter(j => j.suitability_score >= 40).length;
+
+  if (!jobs.length) {
+    document.getElementById('jobs').innerHTML = `
+      <div class="empty">
+        <div class="big">\ud83d\udd0d</div>
+        No suitable jobs yet.<br>
+        Add a search above, then hit <b>Refresh now</b>.
+      </div>`;
+    return;
+  }
+
+  document.getElementById('jobs').innerHTML = jobs.map(job => {
+    const level = job.suitability_score >= 40
+      ? 'high'
+      : job.suitability_score >= 15 ? 'mid' : '';
+
+    const fit = level === 'high'
+      ? '<span class="tag good">Strong for 17</span>'
+      : '<span class="tag mid">Possibly suitable</span>';
+
+    return `
+      <article class="job">
+        <div class="score-bar ${level}"></div>
+        <div class="job-body">
+          <div class="job-top">
+            <div>
+              <h3>
+                <a href="${esc(job.url)}" target="_blank" rel="noopener">
+                  ${esc(job.title)}
+                </a>
+              </h3>
+              <div class="company">
+                ${esc(job.company || 'Unknown company')}
+                \u00b7 \ud83d\udccd ${esc(job.location || 'Unknown location')}${esc(distanceLabel(job))}
+                \u00b7 \ud83d\udcb7 ${esc(job.salary || 'Pay not listed')}
+              </div>
+            </div>
+            <div class="score">
+              <b>${job.suitability_score}</b>
+              <small>match</small>
+            </div>
+          </div>
+
+          <div class="tags">
+            ${fit}
+            <span class="tag">${esc(job.source)}</span>
+            ${isNew(job) ? '<span class="tag new">New</span>' : ''}
+            ${job.shortlisted ? '<span class="tag good">\u2605 Shortlisted</span>' : ''}
+            ${job.applied ? '<span class="tag good">\u2713 Applied</span>' : ''}
+          </div>
+
+          <p class="desc">${esc((job.description || '').replace(/<[^>]*>/g, '').slice(0, 280))}\u2026</p>
+
+          <div class="actions">
+            <a class="btn small" href="${esc(job.url)}" target="_blank" rel="noopener" style="text-decoration:none">View job \u2197</a>
+            <button type="button" class="btn small ghost" onclick="shortlist(${job.id})">
+              ${job.shortlisted ? '\u2605 Unshortlist' : '\u2606 Shortlist'}
+            </button>
+            <button type="button" class="btn small ghost" onclick="markApplied(${job.id})">\u2713 Mark applied</button>
+            <button type="button" class="btn small ghost" onclick="hideJob(${job.id})">Hide</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+document.getElementById('searchForm').onsubmit = async event => {
+  event.preventDefault();
+
+  const keywords = document.getElementById('keywords').value.trim();
+
+  if (!keywords) {
+    toast('Enter a job title first');
+    document.getElementById('keywords').focus();
+    return;
+  }
+
+  const addBtn = document.getElementById('addBtn');
+  addBtn.disabled = true;
+
+  try {
+    await fetch('/api/searches', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        keywords: keywords,
+        location: document.getElementById('location').value.trim(),
+        radius_miles: parseInt(document.getElementById('radius').value || 10),
+        min_hourly: parseFloat(document.getElementById('hourly').value || 0),
+        max_age_days: parseInt(document.getElementById('ageDays').value || 14),
+        age: parseInt(document.getElementById('age').value),
+        remote_only: document.getElementById('remote').checked,
+        part_time_only: document.getElementById('partTime').checked,
+        apprenticeships_only: document.getElementById('apprenticeships').checked,
+        no_experience_only: document.getElementById('noExperience').checked
+      })
+    });
+
+    toast('Search added');
+    await loadSearches();
+    await refresh();
+  } finally {
+    addBtn.disabled = false;
+  }
+};
+
+async function deleteSearch(id) {
+  await fetch(`/api/searches/${id}`, {method: 'DELETE'});
+  toast('Search deleted');
+  await loadSearches();
+  await loadJobs();
+}
+
+async function shortlist(id) {
+  await fetch(`/api/jobs/${id}/shortlist`, {method: 'POST'});
+  loadJobs();
+}
+
+async function markApplied(id) {
+  await fetch(`/api/jobs/${id}/applied`, {method: 'POST'});
+  toast('Marked as applied');
+  loadJobs();
+}
+
+async function hideJob(id) {
+  await fetch(`/api/jobs/${id}/hide`, {method: 'POST'});
+  loadJobs();
+}
+
+async function refresh() {
+  const btn = document.getElementById('refreshBtn');
+  btn.disabled = true;
+  btn.textContent = 'Refreshing\u2026';
+
+  try {
+    await fetch('/api/refresh', {method: 'POST'});
+    toast('Jobs refreshed');
+  } catch (error) {
+    toast('Refresh failed');
+  }
+
+  btn.disabled = false;
+  btn.textContent = '\u21bb Refresh now';
+  loadJobs();
+}
+
+const sortSelect = document.getElementById('sort');
+const savedSort = localStorage.getItem('jobRadarSort');
+
+if (savedSort && [...sortSelect.options].some(o => o.value === savedSort)) {
+  sortSelect.value = savedSort;
+}
+
+sortSelect.onchange = () => {
+  localStorage.setItem('jobRadarSort', sortSelect.value);
+  loadJobs();
+};
+
+document.getElementById('filter').oninput = loadJobs;
+
+loadSupermarkets();
+loadSearches();
+loadJobs();
+</script>
+</body>
+</html>
